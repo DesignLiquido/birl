@@ -286,7 +286,11 @@ export class AvaliadorSintaticoBirl extends AvaliadorSintaticoBase {
 
             this.consumir(tiposDeSimbolos.PONTO_E_VIRGULA, 'Esperado expressão `;` antes da condição do `PARA`.');
 
-            declaracaoInicial = new Var(variavelIteracao, new Literal(this.hashArquivo, Number(valor.linha), Number(valor.literal)));
+            declaracaoInicial = new Var(
+                variavelIteracao,
+                new Literal(this.hashArquivo, Number(valor.linha), Number(valor.literal)),
+                'numero'
+            );
         } else {
             const declaracaoVetor = await this.resolverDeclaracaoForaDeBloco(); // inicialização da variável de controle
             if (Array.isArray(declaracaoVetor)) {
